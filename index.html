@@ -79,7 +79,7 @@
           <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All Works (3)</button>
           <button class="filter-chip" data-filter="care" role="tab" aria-selected="false">Healthcare & Society</button>
           <button class="filter-chip" data-filter="optimization" role="tab" aria-selected="false">AI & Optimization</button>
-          <button class="filter-chip" data-filter="data" role="tab" aria-selected="false">Data & Forecast</button>
+          <button class="filter-chip" data-filter="sustainability" role="tab" aria-selected="false">Sustainability & Mobile</button>
         </div>
       </div>
 
@@ -233,33 +233,33 @@
           </div>
         </article>
 
-        <!-- PROJECT 3: Retail Demand Intelligence & Forecasting -->
-        <article class="project-card" data-category="data">
+        <!-- PROJECT 3: ReThread – Community Reuse & Sustainability Platform -->
+        <article class="project-card" data-category="sustainability">
           <div class="project-header">
             <div class="project-meta">
-              <span class="badge badge-amber">Data Engineering & Machine Learning</span>
-              <span class="project-date">August 2026</span>
+              <span class="badge badge-sage">Mobile App & Sustainability</span>
+              <span class="project-date">November 2026</span>
             </div>
-            <h3 class="project-name">Retail Demand Intelligence</h3>
-            <p class="project-subhead">High-Scale Forecasting Pipeline & Gemini-Powered Insights</p>
+            <h3 class="project-name">ReThread</h3>
+            <p class="project-subhead">Community Reuse & Sustainability Platform</p>
           </div>
 
           <p class="project-narrative">
-            Accurate demand forecasting prevents food wastage and supply-chain shortages. This system orchestrates an end-to-end ETL and predictive analytics pipeline across <strong>421,000+ Walmart sales records</strong>, achieving an exceptional <strong>8.53% WMAPE</strong> and delivering natural-language business insights through Power BI and FastAPI.
+            Promoting mindful, sustainable consumption within local neighborhoods. <strong>ReThread</strong> is a Flutter-based community platform enabling people to donate, discover, and give new life to unused items—reducing landfill waste and fostering mutual community aid through circular sharing.
           </p>
 
           <div class="project-architecture-preview">
             <div class="arch-col">
-              <span class="arch-label">Dataset Volume</span>
-              <p class="arch-value">421,000+ transactional records ingested and normalized via PostgreSQL.</p>
+              <span class="arch-label">Core Mission</span>
+              <p class="arch-value">Diverting usable household items from waste streams through hyper-local peer donation.</p>
             </div>
             <div class="arch-col">
-              <span class="arch-label">Model Precision</span>
-              <p class="arch-value">8.53% Weighted Mean Absolute Percentage Error (WMAPE).</p>
+              <span class="arch-label">Architectural Solution</span>
+              <p class="arch-value">Cross-platform Flutter app with Riverpod state, GoRouter navigation, and Cloud Firestore.</p>
             </div>
             <div class="arch-col">
-              <span class="arch-label">Intelligence Layer</span>
-              <p class="arch-value">Automated executive summaries delivered via Google Gemini API.</p>
+              <span class="arch-label">User Workflows</span>
+              <p class="arch-value">Responsive multi-image uploads, category-based discovery, and donation request queues.</p>
             </div>
           </div>
 
@@ -274,17 +274,17 @@
                 <div class="details-box">
                   <h4 class="details-box-title">Key Engineering Implementations</h4>
                   <ul>
-                    <li>Constructed high-throughput Pandas ETL scripts processing millions of data points with null-safety and indexing.</li>
-                    <li>Trained and tuned a <code>HistGradientBoostingRegressor</code> with cross-validation and hyperparameter search.</li>
-                    <li>Designed interactive Power BI business intelligence dashboards connected to FastAPI endpoints for real-time inference.</li>
+                    <li>Designed an intuitive item donation flow with camera integration, image upload pipelines, and storage optimization using Firebase Storage.</li>
+                    <li>Built real-time category filtering and reactive donation request workflows utilizing Cloud Firestore live listeners.</li>
+                    <li>Integrated secure user authentication, identity verification, and profile management using Firebase Authentication.</li>
                   </ul>
                 </div>
                 <div class="details-box">
                   <h4 class="details-box-title">Technical Architecture</h4>
                   <ul>
-                    <li><strong>Languages & Core:</strong> Python, SQL, PostgreSQL.</li>
-                    <li><strong>Libraries:</strong> Scikit-learn, Pandas, NumPy, FastAPI.</li>
-                    <li><strong>Visualization & BI:</strong> Power BI, Google Gemini natural language layer.</li>
+                    <li><strong>Client & Framework:</strong> Flutter, Dart (high-performance cross-platform rendering).</li>
+                    <li><strong>State & Routing:</strong> Riverpod (declarative reactive state), GoRouter (deep linking and type-safe routing).</li>
+                    <li><strong>Cloud & Services:</strong> Firebase Authentication, Cloud Firestore (NoSQL), Firebase Storage.</li>
                   </ul>
                 </div>
               </div>
@@ -293,14 +293,15 @@
 
           <div class="project-footer">
             <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Scikit-learn</span>
-              <span class="tech-tag">Pandas</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Power BI</span>
-              <span class="tech-tag">Google Gemini</span>
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">Firebase Auth</span>
+              <span class="tech-tag">Cloud Firestore</span>
+              <span class="tech-tag">Firebase Storage</span>
+              <span class="tech-tag">Riverpod</span>
+              <span class="tech-tag">GoRouter</span>
             </div>
-            <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Retail Demand Intelligence on GitHub">
+            <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ReThread on GitHub">
               <span>View Source</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
@@ -442,6 +443,7 @@
           <div class="pill-cloud">
             <span class="skill-pill">Java</span>
             <span class="skill-pill">Python</span>
+            <span class="skill-pill">Dart</span>
             <span class="skill-pill">SQL</span>
             <span class="skill-pill">JavaScript / TypeScript</span>
             <span class="skill-pill">Data Structures & Algorithms</span>
@@ -459,8 +461,11 @@
           </h4>
           <p class="skill-category-sub">Building responsive client and server architectures.</p>
           <div class="pill-cloud">
+            <span class="skill-pill">Flutter</span>
             <span class="skill-pill">React</span>
             <span class="skill-pill">React Native 0.77</span>
+            <span class="skill-pill">Riverpod</span>
+            <span class="skill-pill">Firebase</span>
             <span class="skill-pill">Tailwind CSS</span>
             <span class="skill-pill">FastAPI</span>
             <span class="skill-pill">Node.js</span>
@@ -600,8 +605,8 @@
           <div class="contact-pill-item">
             <span class="contact-pill-label">Professional Network</span>
             <div class="contact-action-row">
-              <a href="https://linkedin.com/in/jiteshreddy" target="_blank" rel="noopener noreferrer" class="contact-value link-with-arrow">
-                <span>linkedin.com/in/jiteshreddy</span>
+              <a href="https://www.linkedin.com/in/jitesh-reddy-11b747327/" target="_blank" rel="noopener noreferrer" class="contact-value link-with-arrow">
+                <span>linkedin.com/in/jitesh-reddy-11b747327</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
               </a>
             </div>
