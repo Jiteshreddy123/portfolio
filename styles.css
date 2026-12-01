@@ -421,31 +421,138 @@ body {
   z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 96px 24px 48px;
+  padding: 68px 24px 48px;
+}
+
+.hero-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 58px;
 }
 
 .hero-content {
-  max-width: 880px;
-  margin-bottom: 56px;
+  max-width: 560px;
 }
 
-.hero-name {
-  font-family: var(--font-serif);
-  font-size: clamp(46px, 7vw, 82px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.hero-role {
+.hero-greeting {
   font-family: var(--font-sans);
-  font-size: clamp(19px, 2.3vw, 26px);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.hero-title-display {
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5.2vw, 66px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.hero-location {
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 500;
   color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-pastel-offset {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 34px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  background-color: #F4E9B9;
+  border: 1px solid #8D836B;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 0 rgba(244, 233, 185, 0.78);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-fast);
+}
+
+.btn-pastel-offset:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 rgba(244, 233, 185, 0.96);
+  background-color: #F7EEBE;
+}
+
+/* Right Column: Animated Avatar Portrait Frame */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: clamp(270px, 30vw, 355px);
+  height: clamp(270px, 30vw, 355px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-ring {
+  position: absolute;
+  inset: -14px -10px -8px -16px;
+  border: 1px solid rgba(107, 100, 86, 0.55);
+  border-radius: 52% 48% 51% 49% / 48% 52% 48% 52%;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+.portrait-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F5F1EA 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.portrait-accent-plus {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  color: #5C5544;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait-accent-slashes {
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  color: #5C5544;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .tech-marquee-wrapper {
@@ -1546,8 +1653,28 @@ body {
   }
 
   .hero-section {
-    padding-top: 50px;
-    padding-bottom: 40px;
+    padding-top: 46px;
+    padding-bottom: 36px;
+  }
+
+  .hero-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    order: 2;
+  }
+
+  .hero-visual {
+    order: 1;
+  }
+
+  .hero-cta-wrap {
+    justify-content: center;
   }
 
   .philosophy-wrapper,
@@ -1581,8 +1708,14 @@ body {
     font-size: 12px;
   }
 
-  .hero-content {
-    margin-bottom: 36px;
+  .portrait-frame {
+    width: 240px;
+    height: 240px;
+  }
+
+  .portrait-accent-slashes {
+    left: -10px;
+    bottom: 14px;
   }
 
   .tech-symbol-item {

@@ -38,9 +38,9 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="assets/Y_Jitesh_Reddy_Resume.pdf" download="Y_Jitesh_Reddy_Resume.pdf" class="btn-download-nav" title="Download Resume (PDF)" aria-label="Download Resume PDF">
+        <a href="assets/Y_Jitesh_Reddy_Resume.pdf" download="Y_Jitesh_Reddy_Resume.pdf" class="btn-download-nav" title="Resume Download (PDF)" aria-label="Resume Download PDF">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download</span>
+          <span>Resume Download</span>
         </a>
         <a href="#contact" class="btn-glass-nav">Get in touch</a>
       </div>
@@ -49,11 +49,41 @@
 
   <main id="main-content">
 
-    <!-- HERO SECTION: Architectural, tranquil, spacious -->
+    <!-- HERO SECTION: Architectural split dashboard with animated portrait & tech marquee -->
     <section class="hero-section" id="hero">
-      <div class="hero-content">
-        <h1 class="hero-name">Y. Jitesh Reddy</h1>
-        <p class="hero-role">Full Stack &amp; <span class="italic-serif text-warm">App Developer</span></p>
+      <div class="hero-dashboard-grid">
+        <div class="hero-content">
+          <p class="hero-greeting">Hello, I’m Y. Jitesh Reddy,</p>
+          <h1 class="hero-title-display">
+            Full Stack &amp;<br>
+            App Developer
+          </h1>
+          <p class="hero-location">based in Hyderabad, India.</p>
+
+          <div class="hero-cta-wrap">
+            <a href="assets/Y_Jitesh_Reddy_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-pastel-offset" title="View Resume PDF">
+              <span>Resume</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <svg class="portrait-accent-plus" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+              <path d="M23 4v8M19 8h8M12 15v8M8 19h8M27 19v8M23 23h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+
+            <div class="portrait-ring" aria-hidden="true"></div>
+
+            <div class="portrait-circle">
+              <img src="assets/avatar.jpg" alt="Y. Jitesh Reddy animated portrait" class="portrait-img">
+            </div>
+
+            <svg class="portrait-accent-slashes" width="66" height="24" viewBox="0 0 66 24" fill="none" aria-hidden="true">
+              <path d="M4 20 12 4M15 20 23 4M26 20 34 4M37 20 45 4M48 20 56 4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
       </div>
 
       <!-- Continuous Tech Stack Symbol Marquee -->
