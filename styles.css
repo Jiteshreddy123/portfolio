@@ -388,24 +388,24 @@ body {
     inset 0 -1px 1px rgba(0, 0, 0, 0.02);
 }
 
-.btn-resume-nav {
+.btn-download-nav {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 20px;
+  gap: 6px;
+  padding: 8px 14px;
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text-secondary);
   text-decoration: none;
-  background: rgba(243, 239, 233, 0.65);
+  background: rgba(243, 239, 233, 0.7);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
   transition: all var(--transition-normal);
 }
 
-.btn-resume-nav:hover {
+.btn-download-nav:hover {
   color: var(--text-primary);
   background: var(--bg-surface);
   border-color: var(--border-medium);
@@ -414,89 +414,132 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   07. HERO SECTION
+   07. HERO SECTION & CONTINUOUS TECH MARQUEE
    -------------------------------------------------------------------------- */
 .hero-section {
   position: relative;
   z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 80px 24px 60px;
+  padding: 96px 24px 48px;
 }
 
 .hero-content {
-  max-width: 860px;
+  max-width: 880px;
+  margin-bottom: 56px;
 }
 
-.hero-meta-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--text-muted);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 28px;
-}
-
-.hero-title {
+.hero-name {
   font-family: var(--font-serif);
-  font-size: clamp(34px, 4.4vw, 54px);
+  font-size: clamp(46px, 7vw, 82px);
   font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
-.hero-lead {
-  font-size: clamp(17px, 1.8vw, 19.5px);
-  line-height: 1.65;
+.hero-role {
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 2.3vw, 26px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   color: var(--text-secondary);
-  font-weight: 400;
-  max-width: 740px;
-  margin-bottom: 0;
 }
 
-.hero-lead strong {
-  color: var(--text-primary);
-  font-weight: 600;
+.tech-marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
 
-.hero-resume-action {
-  margin-top: 28px;
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techMarquee 56s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-wrapper:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-marquee-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding-right: 14px;
 }
 
-.hero-resume-pill {
+.tech-symbol-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  text-decoration: none;
-  background: var(--bg-surface);
+  gap: 10px;
+  padding: 11px 18px;
+  background-color: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
+  color: var(--text-secondary);
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-normal);
+  white-space: nowrap;
+  user-select: none;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.hero-resume-pill:hover {
+.tech-symbol-item:hover {
   transform: translateY(-2px);
+  background-color: var(--bg-surface);
   border-color: var(--border-medium);
+  color: var(--text-primary);
   box-shadow: var(--shadow-md);
-  background: var(--bg-surface-elevated);
+}
+
+.tech-symbol-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  opacity: 0.82;
+  transition: opacity var(--transition-fast);
+}
+
+.tech-symbol-item:hover svg {
+  opacity: 1;
+}
+
+.tech-symbol-item span {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@keyframes techMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .tech-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+  .tech-marquee-group {
+    flex-wrap: wrap;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1533,9 +1576,17 @@ body {
     font-size: 13.5px;
   }
 
-  .btn-resume-nav {
+  .btn-download-nav {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .hero-content {
+    margin-bottom: 36px;
+  }
+
+  .tech-symbol-item {
     padding: 9px 14px;
-    font-size: 13px;
   }
 
   .hero-actions {

@@ -11,6 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
     yearSpan.textContent = new Date().getFullYear();
   }
 
+  // 1b. Seamless Continuous Tech Stack Marquee
+  const marqueeTrack = document.getElementById('techMarqueeTrack');
+  const marqueeGroup = document.getElementById('techMarqueeGroup');
+  if (marqueeTrack && marqueeGroup) {
+    const clone = marqueeGroup.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.setAttribute('aria-hidden', 'true');
+    marqueeTrack.appendChild(clone);
+  }
+
   // 2. Sticky Header Elevation on Scroll
   const header = document.getElementById('header');
   const handleScroll = () => {
