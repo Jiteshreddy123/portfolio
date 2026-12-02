@@ -122,6 +122,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (journalCover) {
     journalCover.addEventListener('click', () => setJournalState('page1'));
+    journalCover.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setJournalState('page1');
+      }
+    });
   }
 
   if (journalCue) {

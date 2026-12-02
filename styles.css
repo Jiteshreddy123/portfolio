@@ -751,12 +751,15 @@ body {
 }
 
 .journal-cue {
+  -webkit-appearance: none;
+  appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
   background: transparent;
   border: none;
+  outline: none;
   color: #474306;
   cursor: pointer;
   animation: gentleCueFloat 2.6s ease-in-out infinite;
@@ -810,9 +813,10 @@ body {
   display: flex;
   width: 100%;
   max-width: 390px;
-  min-height: 465px;
+  height: 465px;
   padding: 0;
   border: none;
+  outline: none;
   background: transparent;
   cursor: pointer;
   text-align: left;
@@ -823,6 +827,25 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
   animation: bookArrive 340ms var(--ease-spring);
+}
+
+.cover-page-edges {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: -7px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FFFDF8 0px,
+    #FFFDF8 2px,
+    #E6DEC9 2px,
+    #E6DEC9 3.5px
+  );
+  border: 1px solid #CFC3AA;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  z-index: -1;
 }
 
 .journal-cover:hover {
@@ -2239,7 +2262,7 @@ body {
 
   .journal-cover {
     max-width: 320px;
-    min-height: 400px;
+    height: 400px;
   }
 }
 
