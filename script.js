@@ -62,99 +62,114 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 3b. Journal Diary Page Turning (Page 1: Journaling Story -> Page 2: 3 Projects)
+  // 3b. Interactive Closed-to-Open Journal Diary (closed -> page1 -> page2 -> closed)
   const journalBook = document.getElementById('journalBook');
-  const journalTabs = document.querySelectorAll('.journal-tab');
+  const journalCover = document.getElementById('journalCover');
+  const journalOpenShell = document.getElementById('journalOpenShell');
   const journalPage1 = document.getElementById('journalPage1');
   const journalPage2 = document.getElementById('journalPage2');
-  const journalIndicator = document.getElementById('journalPageIndicator');
-  const turnToProjectsBtn = document.getElementById('turnToProjectsBtn');
-  const turnToIntroBtn = document.getElementById('turnToIntroBtn');
+  const journalCue = document.getElementById('journalCue');
+  const journalCueText = document.getElementById('journalCueText');
+  const nextPageBtn = document.getElementById('nextPageBtn');
+  const closeJournalBtn = document.getElementById('closeJournalBtn');
 
-  const setJournalPage = (pageNum, shouldScrollTop = false) => {
-    if (!journalPage1 || !journalPage2) return;
-    const isPageOne = String(pageNum) === '1';
+  let journalState = 'closed';
 
-    journalPage1.classList.toggle('active', isPageOne);
-    journalPage1.hidden = !isPageOne;
-    journalPage2.classList.toggle('active', !isPageOne);
-    journalPage2.hidden = isPageOne;
+  const setJournalState = (nextState) => {
+    if (!journalBook || !journalCover || !journalOpenShell || !journalPage1 || !journalPage2) return;
+    journalState = nextState;
+    journalBook.setAttribute('data-state', nextState);
 
-    journalTabs.forEach(tab => {
-      const active = tab.getAttribute('data-page') === String(pageNum);
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-
-    if (journalIndicator) {
-      journalIndicator.textContent = isPageOne ? '01 / 02' : '02 / 02';
-    }
-
-    if (shouldScrollTop && journalBook) {
-      const headerOffset = 128;
-      const top = journalBook.getBoundingClientRect().top + window.scrollY - headerOffset;
-      window.scrollTo({ top, behavior: 'smooth' });
+    if (nextState === 'closed') {
+      journalBook.classList.add('is-closed');
+      journalCover.hidden = false;
+      journalOpenShell.hidden = true;
+      journalPage1.hidden = true;
+      journalPage1.classList.remove('active');
+      journalPage2.hidden = true;
+      journalPage2.classList.remove('active');
+      if (journalCueText) journalCueText.textContent = 'Click to open';
+    } else if (nextState === 'page1') {
+      journalBook.classList.remove('is-closed');
+      journalCover.hidden = true;
+      journalOpenShell.hidden = false;
+      journalPage1.hidden = false;
+      journalPage1.classList.add('active');
+      journalPage2.hidden = true;
+      journalPage2.classList.remove('active');
+      if (journalCueText) journalCueText.textContent = 'Click for next page';
+    } else if (nextState === 'page2') {
+      journalBook.classList.remove('is-closed');
+      journalCover.hidden = true;
+      journalOpenShell.hidden = false;
+      journalPage1.hidden = true;
+      journalPage1.classList.remove('active');
+      journalPage2.hidden = false;
+      journalPage2.classList.add('active');
+      if (journalCueText) journalCueText.textContent = 'Click to close journal';
     }
   };
 
-  journalTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      setJournalPage(tab.getAttribute('data-page'), false);
-    });
-  });
+  const advanceJournal = () => {
+    if (journalState === 'closed') {
+      setJournalState('page1');
+    } else if (journalState === 'page1') {
+      setJournalState('page2');
+    } else {
+      setJournalState('closed');
+    }
+  };
 
-  if (turnToProjectsBtn) {
-    turnToProjectsBtn.addEventListener('click', () => setJournalPage('2', true));
+  if (journalCover) {
+    journalCover.addEventListener('click', () => setJournalState('page1'));
   }
 
-  if (turnToIntroBtn) {
-    turnToIntroBtn.addEventListener('click', () => setJournalPage('1', true));
+  if (journalCue) {
+    journalCue.addEventListener('click', advanceJournal);
+  }
+
+  if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setJournalState('page2');
+    });
+  }
+
+  if (closeJournalBtn) {
+    closeJournalBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setJournalState('closed');
+    });
+  }
+
+  if (journalPage1) {
+    journalPage1.addEventListener('click', (e) => {
+      if (!e.target.closest('button, a')) {
+        setJournalState('page2');
+      }
+    });
+  }
+
+  if (journalPage2) {
+    journalPage2.addEventListener('click', (e) => {
+      if (!e.target.closest('a, button, .diary-mini-card')) {
+        setJournalState('closed');
+      }
+    });
   }
 
   if (journalBook) {
     journalBook.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
-        setJournalPage('2', false);
+        advanceJournal();
       } else if (e.key === 'ArrowLeft') {
-        setJournalPage('1', false);
+        if (journalState === 'page2') setJournalState('page1');
+        else if (journalState === 'page1') setJournalState('closed');
+      } else if (e.key === 'Escape' && journalState !== 'closed') {
+        setJournalState('closed');
       }
     });
   }
-
-  // 4. Project Filtering System (Care, Optimization, Sustainability, All)
-  const filterChips = document.querySelectorAll('.filter-chip');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      // Update active chip state
-      filterChips.forEach(c => {
-        c.classList.remove('active');
-        c.setAttribute('aria-selected', 'false');
-      });
-      chip.classList.add('active');
-      chip.setAttribute('aria-selected', 'true');
-
-      const filterValue = chip.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filterValue === 'all' || category === filterValue) {
-          card.classList.remove('hidden');
-          // Add gentle entry animation
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(8px)';
-          setTimeout(() => {
-            card.style.transition = 'opacity 260ms ease, transform 260ms ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 30);
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
 
   // 5. Active Nav Link Tracking with IntersectionObserver
   const sections = document.querySelectorAll('section[id]');

@@ -734,29 +734,281 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   09. JOURNAL DIARY & SELECTED WORKS
+   09. INTERACTIVE CLOSED-TO-OPEN JOURNAL DIARY & PROJECTS
    -------------------------------------------------------------------------- */
+.journal-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Curly Arrow + Pointing Finger Cue */
+.journal-cue-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.journal-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  color: #474306;
+  cursor: pointer;
+  animation: gentleCueFloat 2.6s ease-in-out infinite;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.journal-cue:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+@keyframes gentleCueFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.cue-finger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5C5544;
+  transform: rotate(15deg);
+}
+
+.cue-text {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 25px;
+  font-weight: 600;
+  color: #474306;
+  line-height: 1;
+}
+
+.cue-curly-arrow {
+  color: #5C5544;
+  margin-top: 8px;
+}
+
+/* Journal Book Wrapper */
 .journal-book {
   position: relative;
+  width: 100%;
+  outline: none;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   STATE 0: CLOSED HARDCOVER JOURNAL BOOK
+   ========================================================================== */
+.journal-cover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 390px;
+  min-height: 465px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 10px 24px 24px 10px;
+  box-shadow:
+    10px 16px 36px rgba(62, 54, 42, 0.13),
+    0 4px 12px rgba(62, 54, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  animation: bookArrive 340ms var(--ease-spring);
+}
+
+.journal-cover:hover {
+  transform: translateY(-5px) rotate(-0.8deg);
+  box-shadow:
+    14px 24px 48px rgba(62, 54, 42, 0.16),
+    0 6px 16px rgba(62, 54, 42, 0.08);
+}
+
+@keyframes bookArrive {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.journal-cover[hidden] {
+  display: none;
+}
+
+.cover-spine {
+  width: 36px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #D5C9B1 0%, #E5DBC5 60%, #CEBF9F 100%);
+  border: 1px solid #C6B99F;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 40px 0;
+  box-shadow: inset -6px 0 12px rgba(71, 67, 6, 0.08);
+}
+
+.cover-stitch {
+  width: 16px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #FAF7EF;
+  border: 1px solid #B5A78C;
+}
+
+.cover-front {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(145deg, #F5EEDB 0%, #ECE2C9 100%);
+  border: 1px solid #CFC3AA;
+  border-radius: 0 22px 22px 0;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow:
+    inset 4px 0 12px rgba(92, 82, 62, 0.08),
+    inset -3px -3px 0 rgba(255, 253, 248, 0.5);
+}
+
+/* Pastel Elastic Band on Closed Cover */
+.cover-elastic-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 26px;
+  width: 14px;
+  background: linear-gradient(90deg, #E7B9A6 0%, #F1C9B8 50%, #DFAD98 100%);
+  border-left: 1px solid rgba(134, 70, 50, 0.18);
+  border-right: 1px solid rgba(134, 70, 50, 0.18);
+  opacity: 0.92;
+}
+
+.cover-ribbon-top {
+  position: absolute;
+  top: 0;
+  left: 34px;
+  width: 18px;
+  height: 28px;
+  background-color: #DCE8D6;
+  border-inline: 1px solid rgba(46, 80, 52, 0.18);
+}
+
+.cover-ribbon-tail {
+  position: absolute;
+  bottom: -24px;
+  left: 68px;
+  width: 22px;
+  height: 36px;
+  background: linear-gradient(180deg, #E8B5A2 0%, #F4CFC0 100%);
+  border: 1px solid rgba(134, 70, 50, 0.2);
+  border-top: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  z-index: -1;
+}
+
+/* Cute Bookplate Label on Closed Cover */
+.cover-plate {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 228px;
+  background-color: #FFFDF8;
+  border: 1.2px solid #D5CBB7;
+  border-radius: 14px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(62, 54, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-emblem {
+  color: #5C5544;
+  margin-bottom: 4px;
+}
+
+.cover-kicker {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 20px;
+  color: #864632;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.cover-owner {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cover-years-tag {
+  position: relative;
+  z-index: 1;
+  margin-top: 24px;
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 19px;
+  color: #57524A;
+  background-color: rgba(255, 253, 248, 0.78);
+  border: 1px dashed #CBBFA7;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   OPEN DIARY SPREAD (PAGES 1 & 2)
+   ========================================================================== */
+.journal-open-shell {
+  position: relative;
+  width: 100%;
   display: flex;
   background-color: #EBE3D1;
   border: 1px solid #D8CEBA;
   border-radius: 26px;
   padding: 10px 12px 12px 0;
   box-shadow:
-    0 24px 55px rgba(62, 54, 42, 0.08),
+    0 24px 55px rgba(62, 54, 42, 0.09),
     0 6px 16px rgba(62, 54, 42, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  outline: none;
+  animation: openSpread 380ms var(--ease-spring);
 }
 
-/* Cute Pastel Silk Ribbon Bookmark */
+.journal-open-shell[hidden] {
+  display: none;
+}
+
+@keyframes openSpread {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .journal-ribbon {
   position: absolute;
   top: -8px;
-  right: 46px;
+  right: 44px;
   width: 24px;
-  height: 54px;
+  height: 52px;
   background: linear-gradient(180deg, #F4CFC0 0%, #EAB9A7 100%);
   border: 1px solid rgba(134, 70, 50, 0.22);
   border-bottom: none;
@@ -767,9 +1019,8 @@ body {
   pointer-events: none;
 }
 
-/* Left Bookbinding Spine */
 .journal-spine {
-  width: 38px;
+  width: 36px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -782,7 +1033,7 @@ body {
 }
 
 .spine-stitch {
-  width: 18px;
+  width: 17px;
   height: 8px;
   border-radius: 999px;
   background-color: #FAF7EF;
@@ -790,7 +1041,6 @@ body {
   box-shadow: inset 0 1px 2px rgba(71, 67, 6, 0.14);
 }
 
-/* Main Ruled Notebook Paper */
 .journal-paper {
   position: relative;
   flex: 1;
@@ -801,111 +1051,32 @@ body {
     repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(201, 191, 174, 0.16) 31px, rgba(201, 191, 174, 0.16) 32px);
   border: 1px solid #E2D9C8;
   border-radius: 16px;
-  padding: 26px 38px 34px 58px;
+  padding: 34px 40px 30px 58px;
   box-shadow:
     inset 10px 0 20px rgba(145, 130, 106, 0.04),
     0 2px 10px rgba(35, 33, 30, 0.03);
-  perspective: 1600px;
 }
 
-/* Top Bookmark Tabs Bar */
-.journal-tabs-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 18px;
-  margin-bottom: 24px;
-  border-bottom: 1px dashed #DFD6C5;
-}
-
-.journal-tab-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.journal-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background-color: #F6F1E6;
-  border: 1px solid #E2D9C8;
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.journal-tab .tab-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.journal-tab:hover {
-  background-color: #FFFFFF;
-  color: var(--text-primary);
-  border-color: var(--border-medium);
-}
-
-.journal-tab.active {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: #FFFDF8;
-  box-shadow: var(--shadow-sm);
-}
-
-.journal-tab.active .tab-num {
-  color: #E8E2D7;
-}
-
-.journal-page-indicator {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  background-color: #F6F1E6;
-  padding: 4px 11px;
-  border-radius: var(--radius-full);
-  border: 1px solid #E4DCCB;
-}
-
-/* Page Transition */
 .journal-page {
   display: none;
 }
 
 .journal-page.active {
   display: block;
-  animation: pageFlipIn 360ms var(--ease-spring);
+  animation: pageFlipIn 340ms var(--ease-spring);
+}
+
+.journal-page[hidden] {
+  display: none;
 }
 
 @keyframes pageFlipIn {
-  from {
-    opacity: 0;
-    transform: translateX(14px) rotateY(-2.5deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) rotateY(0);
-  }
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-/* Page 1: Dear Diary Intro */
-.diary-entry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.diary-date-stamp {
+.diary-page-num {
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 11.5px;
   text-transform: uppercase;
@@ -913,302 +1084,197 @@ body {
   color: var(--text-muted);
 }
 
-.diary-mood-pill {
-  font-family: 'Caveat', var(--font-serif);
-  font-size: 18px;
-  color: var(--sage-text);
-  background-color: var(--sage-bg);
-  border: 1px solid var(--sage-border);
-  padding: 2px 14px;
-  border-radius: var(--radius-full);
+/* PAGE 1: Strictly Minimal Journaling Lines */
+.page1-minimal {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 680px;
+  padding: 28px 0 36px;
 }
 
-.diary-intro-layout {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  align-items: start;
-  gap: 36px;
-  margin-bottom: 30px;
-}
-
-.diary-salutation {
-  font-family: 'Caveat', var(--font-serif);
-  font-size: 28px;
-  font-weight: 600;
-  color: #864632;
-  margin-bottom: 10px;
-}
-
-.diary-headline {
-  font-family: var(--font-serif);
-  font-size: clamp(24px, 2.7vw, 33px);
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--text-primary);
+.page1-minimal .diary-page-num {
   margin-bottom: 18px;
+}
+
+.page1-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 35px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-primary);
 }
 
 .diary-highlight {
   font-style: italic;
-  background: linear-gradient(180deg, transparent 54%, rgba(245, 238, 132, 0.65) 54%);
+  background: linear-gradient(180deg, transparent 56%, rgba(245, 238, 132, 0.65) 56%);
   padding: 0 5px;
   border-radius: 3px;
 }
 
-.diary-body {
-  font-size: 15.5px;
-  line-height: 1.75;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
-}
-
-/* Cute Pastel Keepsake Notes */
-.diary-keepsakes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.keepsake-note {
-  position: relative;
-  padding: 18px 14px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(130, 120, 102, 0.22);
-  box-shadow: 0 4px 12px rgba(35, 33, 30, 0.04);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  transition: transform var(--transition-fast);
-}
-
-.keepsake-note:hover {
-  transform: translateY(-2px);
-}
-
-.note-sage {
-  background-color: #EDF3EA;
-  transform: rotate(-0.8deg);
-}
-
-.note-peach {
-  background-color: #FDF2EB;
-  transform: rotate(0.8deg);
-}
-
-.note-butter {
-  background-color: #FCF7DC;
-  transform: rotate(-0.5deg);
-}
-
-.washi-tape {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 44px;
-  height: 13px;
-  border-radius: 2px;
-  opacity: 0.88;
-}
-
-.tape-sage { background-color: rgba(200, 222, 194, 0.9); }
-.tape-peach { background-color: rgba(246, 214, 196, 0.92); }
-.tape-butter { background-color: rgba(243, 223, 189, 0.95); }
-.tape-top-center {
-  background-color: rgba(246, 214, 196, 0.85);
-  width: 58px;
-  height: 16px;
-  top: -8px;
-}
-
-.keepsake-metric {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.keepsake-caption {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-
-/* Cute Polaroid Doodle Card */
-.diary-polaroid {
-  position: relative;
-  background-color: #FFFFFF;
-  border: 1px solid #E4DCCD;
-  border-radius: 14px;
-  padding: 16px 16px 20px;
-  box-shadow: 0 12px 26px rgba(62, 54, 42, 0.07);
-  transform: rotate(2deg);
-  transition: transform var(--transition-normal);
-}
-
-.diary-polaroid:hover {
-  transform: rotate(0deg) translateY(-3px);
-}
-
-.polaroid-art {
-  background-color: #FAF7EF;
-  border: 1px solid #EDE6D8;
-  border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 12px;
-}
-
-.polaroid-art svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.polaroid-caption {
-  font-family: 'Caveat', var(--font-serif);
-  font-size: 20px;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-/* Diary Page Footer & Turn-Page Buttons */
+/* Page Footers */
 .journal-page-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-top: 22px;
+  justify-content: flex-end;
+  padding-top: 20px;
   border-top: 1px dashed #DFD6C5;
 }
 
-.diary-signature {
-  font-family: 'Caveat', var(--font-serif);
-  font-size: 24px;
-  color: var(--text-secondary);
-}
-
-.btn-turn-page {
+.btn-page-action {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 22px;
+  gap: 8px;
+  padding: 10px 20px;
   background-color: #F5EE84;
   border: 1.2px solid #474306;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #474306;
   cursor: pointer;
-  box-shadow: 4px 4px 0 rgba(226, 217, 152, 0.65);
+  box-shadow: 3px 3px 0 rgba(226, 217, 152, 0.7);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-.btn-turn-page:hover {
+.btn-page-action:hover {
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 6px 6px 0 rgba(226, 217, 152, 0.9);
+  box-shadow: 5px 5px 0 rgba(226, 217, 152, 0.95);
   background-color: #F7F19A;
 }
 
-.btn-turn-back {
+.btn-close-journal {
   background-color: #F6F1E6;
   border-color: var(--border-medium);
   color: var(--text-primary);
   box-shadow: var(--shadow-sm);
 }
 
-.btn-turn-back:hover {
+.btn-close-journal:hover {
   background-color: #FFFFFF;
   box-shadow: var(--shadow-md);
 }
 
-.diary-page-end-note {
-  font-family: 'Caveat', var(--font-serif);
-  font-size: 20px;
-  color: var(--text-muted);
-}
-
-/* Page 2: Projects Inside the Diary */
-.diary-projects-topbar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 28px;
+/* PAGE 2: Concise 3-Project Grid Inside Diary */
+.page2-header {
+  margin-bottom: 24px;
 }
 
 .diary-projects-heading {
   font-family: 'Caveat', var(--font-serif);
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(28px, 3vw, 34px);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.15;
   margin-top: 4px;
 }
 
-.diary-projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin-bottom: 28px;
+.diary-concise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
 }
 
-.journal-entry-card {
+.diary-mini-card {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid #E4DCCB;
-  border-radius: 18px;
-  padding: 32px 30px 26px;
-  box-shadow: 0 6px 20px rgba(62, 54, 42, 0.04);
+  border-radius: 16px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 5px 16px rgba(62, 54, 42, 0.04);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.diary-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
 }
 
 .entry-washi {
   position: absolute;
   top: -8px;
-  left: 34px;
-  width: 66px;
-  height: 16px;
+  left: 22px;
+  width: 54px;
+  height: 15px;
   border-radius: 2px;
-  transform: rotate(-1.8deg);
+  transform: rotate(-2deg);
   opacity: 0.92;
 }
 
-.washi-sage { background-color: rgba(200, 222, 194, 0.9); }
-.washi-peach { background-color: rgba(246, 214, 196, 0.9); }
-.washi-butter { background-color: rgba(245, 238, 132, 0.82); }
+.washi-sage { background-color: rgba(200, 222, 194, 0.92); }
+.washi-peach { background-color: rgba(246, 214, 196, 0.92); }
+.washi-butter { background-color: rgba(245, 238, 132, 0.86); }
 
-.filter-group {
+.mini-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mini-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  transition: background-color var(--transition-fast);
+}
+
+.mini-link:hover {
+  background-color: var(--bg-subtle-hover);
+}
+
+.mini-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.mini-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.mini-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
+  padding-top: 12px;
+  border-top: 1px dashed #EAE2D3;
 }
 
-.filter-chip {
-  background-color: #F6F1E6;
+.mini-tags span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  padding: 6px 14px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
+  border-radius: 6px;
   color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.filter-chip:hover {
-  color: var(--text-primary);
-  background-color: var(--bg-surface);
-}
-
-.filter-chip.active {
-  background-color: var(--text-primary);
-  color: var(--bg-surface);
-  border-color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
 }
 
 .project-card:hover {
@@ -2141,7 +2207,7 @@ body {
   }
 
   /* Responsive Journal Diary */
-  .journal-book {
+  .journal-open-shell {
     border-radius: 20px;
     padding: 8px 8px 10px 0;
   }
@@ -2158,27 +2224,22 @@ body {
   .journal-paper {
     background-image:
       repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(201, 191, 174, 0.14) 31px, rgba(201, 191, 174, 0.14) 32px);
-    padding: 22px 20px 26px;
+    padding: 24px 20px;
   }
 
-  .diary-intro-layout {
+  .diary-concise-grid {
     grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .diary-polaroid {
-    max-width: 260px;
-    margin: 0 auto;
-  }
-
-  .diary-keepsakes {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 22px;
   }
 
   .journal-ribbon {
     right: 24px;
-    height: 44px;
+    height: 42px;
+  }
+
+  .journal-cover {
+    max-width: 320px;
+    min-height: 400px;
   }
 }
 
