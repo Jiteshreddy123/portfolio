@@ -736,6 +736,15 @@ body {
 /* --------------------------------------------------------------------------
    09. INTERACTIVE CLOSED-TO-OPEN JOURNAL DIARY & PROJECTS
    -------------------------------------------------------------------------- */
+#work.section-container {
+  padding-top: 38px;
+  padding-bottom: 56px;
+}
+
+#work .section-header {
+  margin-bottom: 16px;
+}
+
 .journal-stage {
   display: flex;
   flex-direction: column;
@@ -747,7 +756,7 @@ body {
 .journal-cue-row {
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .journal-cue {
@@ -812,17 +821,17 @@ body {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 520px;
-  height: 590px;
+  max-width: 455px;
+  height: 445px;
   padding: 0;
   border: none;
   outline: none;
   background: transparent;
   cursor: pointer;
   text-align: left;
-  border-radius: 10px 24px 24px 10px;
+  border-radius: 10px 22px 22px 10px;
   box-shadow:
-    10px 16px 36px rgba(62, 54, 42, 0.13),
+    10px 14px 32px rgba(62, 54, 42, 0.13),
     0 4px 12px rgba(62, 54, 42, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
@@ -945,17 +954,17 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 268px;
+  max-width: 240px;
   background-color: #FFFDF8;
   border: 1.2px solid #D5CBB7;
   border-radius: 14px;
-  padding: 32px 24px;
+  padding: 24px 20px;
   text-align: center;
   box-shadow: 0 6px 18px rgba(62, 54, 42, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .cover-emblem {
@@ -1000,20 +1009,20 @@ body {
 }
 
 /* ==========================================================================
-   OPEN DIARY SPREAD (PAGES 1 & 2 — LOCKED TO SAME BOOK DIMENSIONS)
+   OPEN DIARY SPREAD (PAGES 1 & 2 — LOCKED TO SAME COMPACT BOOK DIMENSIONS)
    ========================================================================== */
 .journal-open-shell {
   position: relative;
   width: 100%;
-  max-width: 520px;
-  height: 590px;
+  max-width: 455px;
+  height: 445px;
   display: flex;
   background-color: #EBE3D1;
   border: 1px solid #D8CEBA;
-  border-radius: 10px 24px 24px 10px;
-  padding: 10px 10px 10px 0;
+  border-radius: 10px 22px 22px 10px;
+  padding: 8px 8px 8px 0;
   box-shadow:
-    10px 16px 36px rgba(62, 54, 42, 0.11),
+    10px 14px 32px rgba(62, 54, 42, 0.11),
     0 4px 12px rgba(62, 54, 42, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   animation: openSpread 340ms var(--ease-spring);
@@ -1031,9 +1040,9 @@ body {
 .journal-ribbon {
   position: absolute;
   top: -8px;
-  right: 36px;
-  width: 22px;
-  height: 46px;
+  right: 32px;
+  width: 20px;
+  height: 40px;
   background: linear-gradient(180deg, #F4CFC0 0%, #EAB9A7 100%);
   border: 1px solid rgba(134, 70, 50, 0.22);
   border-bottom: none;
@@ -1045,21 +1054,21 @@ body {
 }
 
 .journal-spine {
-  width: 34px;
+  width: 32px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  padding: 40px 0;
+  padding: 36px 0;
   background: linear-gradient(90deg, #D5C9B1 0%, #E5DBC5 60%, #CEBF9F 100%);
   border-radius: 10px 0 0 10px;
   box-shadow: inset -6px 0 12px rgba(71, 67, 6, 0.07);
 }
 
 .spine-stitch {
-  width: 16px;
-  height: 7px;
+  width: 15px;
+  height: 6.5px;
   border-radius: 999px;
   background-color: #FAF7EF;
   border: 1px solid #B5A78C;
@@ -1073,11 +1082,11 @@ body {
   flex-direction: column;
   background-color: #FFFDF8;
   background-image:
-    linear-gradient(90deg, transparent 34px, rgba(235, 182, 165, 0.34) 34px, rgba(235, 182, 165, 0.34) 35.5px, transparent 35.5px),
-    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(201, 191, 174, 0.16) 27px, rgba(201, 191, 174, 0.16) 28px);
+    linear-gradient(90deg, transparent 30px, rgba(235, 182, 165, 0.34) 30px, rgba(235, 182, 165, 0.34) 31.5px, transparent 31.5px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 25px, rgba(201, 191, 174, 0.16) 25px, rgba(201, 191, 174, 0.16) 26px);
   border: 1px solid #E2D9C8;
-  border-radius: 12px 18px 18px 12px;
-  padding: 24px 24px 20px 46px;
+  border-radius: 10px 16px 16px 10px;
+  padding: 18px 20px 16px 40px;
   box-shadow:
     inset 10px 0 20px rgba(145, 130, 106, 0.04),
     0 2px 10px rgba(35, 33, 30, 0.03);
@@ -1085,6 +1094,7 @@ body {
 
 .journal-page {
   display: none;
+  cursor: pointer;
 }
 
 .journal-page.active {
@@ -1107,7 +1117,7 @@ body {
 .diary-page-num {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -1119,16 +1129,16 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 12px 6px;
+  padding: 8px 4px;
 }
 
 .page1-minimal .diary-page-num {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .page1-quote {
   font-family: var(--font-serif);
-  font-size: clamp(23px, 2.5vw, 29px);
+  font-size: clamp(21px, 2.2vw, 25px);
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-primary);
@@ -1137,16 +1147,16 @@ body {
 .diary-highlight {
   font-style: italic;
   background: linear-gradient(180deg, transparent 56%, rgba(245, 238, 132, 0.65) 56%);
-  padding: 0 5px;
+  padding: 0 4px;
   border-radius: 3px;
 }
 
-/* Page Footers */
+/* Page Footer on Page 1 */
 .journal-page-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-top: 14px;
+  padding-top: 12px;
   margin-top: auto;
   border-top: 1px dashed #DFD6C5;
 }
@@ -1157,12 +1167,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px;
+  padding: 8px 16px;
   background-color: #F5EE84;
   border: 1.2px solid #474306;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #474306;
   cursor: pointer;
@@ -1176,26 +1186,14 @@ body {
   background-color: #F7F19A;
 }
 
-.btn-close-journal {
-  background-color: #F6F1E6;
-  border-color: var(--border-medium);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-close-journal:hover {
-  background-color: #FFFFFF;
-  box-shadow: var(--shadow-md);
-}
-
 /* PAGE 2: Concise 3-Project Rows Aligned Inside Same Book */
 .page2-header {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .diary-projects-heading {
   font-family: 'Caveat', var(--font-serif);
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.1;
@@ -1205,10 +1203,9 @@ body {
 .diary-concise-grid {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
   flex: 1;
   justify-content: center;
-  margin-bottom: 12px;
 }
 
 .diary-mini-card {
@@ -1217,24 +1214,24 @@ body {
   flex-direction: column;
   background-color: rgba(255, 255, 255, 0.95);
   border: 1px solid #E4DCCB;
-  border-radius: 13px;
-  padding: 13px 15px 11px;
+  border-radius: 11px;
+  padding: 10px 13px 9px;
   box-shadow: 0 3px 10px rgba(62, 54, 42, 0.035);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .diary-mini-card:hover {
-  transform: translateY(-1.5px);
+  transform: translateY(-1px);
   border-color: var(--border-medium);
   box-shadow: var(--shadow-sm);
 }
 
 .entry-washi {
   position: absolute;
-  top: -6px;
-  left: 16px;
-  width: 42px;
-  height: 11px;
+  top: -5px;
+  left: 14px;
+  width: 38px;
+  height: 9px;
   border-radius: 2px;
   transform: rotate(-2deg);
   opacity: 0.92;
@@ -1249,40 +1246,40 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .mini-title-group {
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  gap: 6px;
   min-width: 0;
 }
 
 .mini-num {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-muted);
 }
 
 .mini-title {
   font-family: var(--font-serif);
-  font-size: 18.5px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .mini-meta-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .mini-date {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--text-muted);
 }
 
@@ -1290,12 +1287,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-primary);
   text-decoration: none;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
   background-color: var(--bg-subtle);
   transition: background-color var(--transition-fast);
 }
@@ -1305,25 +1302,25 @@ body {
 }
 
 .mini-desc {
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.38;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .mini-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .mini-tags span {
   font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 2px 7px;
+  font-size: 9.5px;
+  padding: 1.5px 6px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  border-radius: 5px;
+  border-radius: 4px;
   color: var(--text-secondary);
 }
 
@@ -2259,9 +2256,9 @@ body {
   /* Responsive Journal Diary */
   .journal-cover,
   .journal-open-shell {
-    max-width: 440px;
+    max-width: 410px;
     height: auto;
-    min-height: 490px;
+    min-height: 430px;
     border-radius: 10px 20px 20px 10px;
   }
 

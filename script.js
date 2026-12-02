@@ -71,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const journalCue = document.getElementById('journalCue');
   const journalCueText = document.getElementById('journalCueText');
   const nextPageBtn = document.getElementById('nextPageBtn');
-  const closeJournalBtn = document.getElementById('closeJournalBtn');
 
   let journalState = 'closed';
 
@@ -141,13 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (closeJournalBtn) {
-    closeJournalBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setJournalState('closed');
-    });
-  }
-
   if (journalPage1) {
     journalPage1.addEventListener('click', (e) => {
       if (!e.target.closest('button, a')) {
@@ -158,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (journalPage2) {
     journalPage2.addEventListener('click', (e) => {
-      if (!e.target.closest('a, button, .diary-mini-card')) {
+      if (!e.target.closest('a')) {
         setJournalState('closed');
       }
     });
