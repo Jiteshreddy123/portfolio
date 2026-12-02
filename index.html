@@ -6,10 +6,10 @@
   <title>Y. Jitesh Reddy — Software Engineer & Polymathic Builder</title>
   <meta name="description" content="Portfolio of Y. Jitesh Reddy. Software development with mathematical rigor, AI systems, and human-centered architectural design.">
 
-  <!-- Google Fonts: Newsreader (Editorial Serif) + Plus Jakarta Sans + JetBrains Mono -->
+  <!-- Google Fonts: Newsreader (Editorial Serif) + Plus Jakarta Sans + JetBrains Mono + Caveat (Handwritten Journal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -205,254 +205,398 @@
       </div>
     </section>
 
-    <!-- SECTION: SELECTED WORKS (ARCHITECTURAL & PROGRESSIVE DISCLOSURE) -->
+    <!-- SECTION: SELECTED WORKS — CUTE PERSONAL JOURNAL DIARY -->
     <section class="section-container" id="work">
-      <div class="section-header-flex">
-        <div>
-          <div class="section-tag">
-            <span class="tag-dot"></span>
-            <span>Portfolio of Artifacts</span>
-          </div>
-          <h2 class="section-title">Selected Works</h2>
-          <p class="section-subtitle">
-            Every project represents a deliberate choice: solving real friction with clean code, empathetic design, and measurable architectural reliability.
-          </p>
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="tag-dot"></span>
+          <span>Portfolio of Artifacts</span>
         </div>
-
-        <!-- Filter Chips for Peaceful Exploring -->
-        <div class="filter-group" role="tablist" aria-label="Project Categories">
-          <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All Works (3)</button>
-          <button class="filter-chip" data-filter="care" role="tab" aria-selected="false">Healthcare & Society</button>
-          <button class="filter-chip" data-filter="optimization" role="tab" aria-selected="false">AI & Optimization</button>
-          <button class="filter-chip" data-filter="sustainability" role="tab" aria-selected="false">Sustainability & Mobile</button>
-        </div>
+        <h2 class="section-title">The Engineering Journal</h2>
+        <p class="section-subtitle">
+          Every project I build begins as quiet ink on paper. Flip open my diary to read why I keep one—and explore what came to life from its pages.
+        </p>
       </div>
 
-      <div class="projects-list">
+      <!-- Journal Diary Book Container -->
+      <div class="journal-book" id="journalBook" tabindex="0" aria-label="Interactive Project Journal Diary">
+        <!-- Soft Pastel Silk Bookmark Ribbon -->
+        <div class="journal-ribbon" aria-hidden="true"></div>
 
-        <!-- PROJECT 1: CareBridge AI -->
-        <article class="project-card" data-category="care">
-          <div class="project-header">
-            <div class="project-meta">
-              <span class="badge badge-sage">Healthcare & Generative AI</span>
-              <span class="project-date">September 2026</span>
+        <!-- Bookbinding Left Spine -->
+        <div class="journal-spine" aria-hidden="true">
+          <span class="spine-stitch"></span>
+          <span class="spine-stitch"></span>
+          <span class="spine-stitch"></span>
+          <span class="spine-stitch"></span>
+          <span class="spine-stitch"></span>
+          <span class="spine-stitch"></span>
+        </div>
+
+        <!-- Main Paper Spread -->
+        <div class="journal-paper">
+
+          <!-- Top Washi-Tape Bookmark Tabs -->
+          <div class="journal-tabs-bar" role="tablist" aria-label="Journal Pages">
+            <div class="journal-tab-group">
+              <button class="journal-tab active" id="tabPage1" data-page="1" role="tab" aria-selected="true" aria-controls="journalPage1">
+                <span class="tab-num">Page 01</span>
+                <span class="tab-label">Why I Journal</span>
+              </button>
+              <button class="journal-tab" id="tabPage2" data-page="2" role="tab" aria-selected="false" aria-controls="journalPage2">
+                <span class="tab-num">Page 02</span>
+                <span class="tab-label">My Projects (3)</span>
+              </button>
             </div>
-            <h3 class="project-name">CareBridge AI</h3>
-            <p class="project-subhead">Post-Discharge Oncology Care Coordination Platform</p>
+            <span class="journal-page-indicator" id="journalPageIndicator">01 / 02</span>
           </div>
 
-          <p class="project-narrative">
-            Discharge instructions following oncology treatments are often dense, frightening, and cognitively overwhelming for vulnerable patients and their families. <strong>CareBridge AI</strong> acts as a compassionate translator, structuring chaotic discharge paperwork into actionable, reassuring <em>What, Why, Where, and When</em> daily care guides.
-          </p>
+          <!-- ============================================================
+               PAGE 1: DEAR DIARY — 2+ YEARS OF JOURNALING
+               ============================================================ -->
+          <div class="journal-page active" id="journalPage1" role="tabpanel" aria-labelledby="tabPage1">
+            <div class="diary-entry-header">
+              <span class="diary-date-stamp">Daily Habit &bull; 2+ Years &amp; Counting</span>
+              <span class="diary-mood-pill">Quiet Mind, Clear Builds</span>
+            </div>
 
-          <div class="project-architecture-preview">
-            <div class="arch-col">
-              <span class="arch-label">The Human Problem</span>
-              <p class="arch-value">Medical jargon and stress lead to missed medication windows and post-chemo complications.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">Architectural Solution</span>
-              <p class="arch-value">Multilingual LLM pipeline with patient, caregiver, and clinician portals & coordinator closure queue.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">Core Impact</span>
-              <p class="arch-value">Transforms hospital discharge confusion into a tranquil step-by-step recovery compass.</p>
-            </div>
-          </div>
+            <div class="diary-intro-layout">
+              <div class="diary-letter">
+                <p class="diary-salutation">Dear Reader,</p>
+                <h3 class="diary-headline">
+                  I love journaling—I have been writing in my journal for <span class="diary-highlight">2+ years</span>.
+                </h3>
+                <p class="diary-body">
+                  Long before any architecture diagram or line of code exists on a screen, it starts quietly inside a paper notebook. Over the past two-plus years of daily journaling, putting pen to paper has become my favorite way to slow down, notice what people actually struggle with, and turn messy thoughts into calm, thoughtful systems.
+                </p>
+                <p class="diary-body">
+                  My journal holds everything—early UI sketches, gentle reminders to stay curious and kind, late-night math formulas, and notes on how software can treat human beings with a little more warmth. Turning the page brings three of those notebook ideas to life.
+                </p>
 
-          <!-- Deep-dive disclosure drawer -->
-          <details class="project-details">
-            <summary class="details-toggle">
-              <span class="summary-text">View System Blueprint & Key Milestones</span>
-              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="details-content">
-              <div class="details-grid">
-                <div class="details-box">
-                  <h4 class="details-box-title">Key Engineering Implementations</h4>
-                  <ul>
-                    <li>Constructed unified role-based portals for patients, family caregivers, and clinical coordinators.</li>
-                    <li>Integrated real-time assistance request workflows with automatic escalation for unresolved care tasks.</li>
-                    <li>Designed multilingual parsing engines ensuring accessibility across diverse linguistic backgrounds.</li>
-                  </ul>
-                </div>
-                <div class="details-box">
-                  <h4 class="details-box-title">Technical Architecture</h4>
-                  <ul>
-                    <li><strong>Frontend:</strong> React, Tailwind CSS (gentle high-contrast typography, accessible color scales).</li>
-                    <li><strong>Backend:</strong> FastAPI, Python 3.13, PostgreSQL relational schema.</li>
-                    <li><strong>Intelligence:</strong> Generative AI parsing pipelines with verified safety guardrails.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <div class="project-footer">
-            <div class="tech-tags">
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">Tailwind CSS</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Generative AI</span>
-            </div>
-            <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CareBridge AI on GitHub">
-              <span>View Source</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- PROJECT 2: CoHabit AI -->
-        <article class="project-card" data-category="optimization">
-          <div class="project-header">
-            <div class="project-meta">
-              <span class="badge badge-peach">Combinatorial AI & Optimization</span>
-              <span class="project-date">July 2026</span>
-            </div>
-            <h3 class="project-name">CoHabit AI</h3>
-            <p class="project-subhead">AI-Driven Roommate Allocation & Compatibility Engine</p>
-          </div>
-
-          <p class="project-narrative">
-            Living with the wrong roommate creates chronic stress for university students. Traditional forms fail to capture authentic human personality. <strong>CoHabit AI</strong> introduces warm conversational interviews powered by Google Gemini to elicit genuine sleep rhythms, study habits, and personal values, and then applies mathematical constraint programming to discover optimal, harmonious pairs.
-          </p>
-
-          <div class="project-architecture-preview">
-            <div class="arch-col">
-              <span class="arch-label">The Human Problem</span>
-              <p class="arch-value">Arbitrary room assignments cause conflict, alienation, and poor academic wellness.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">Architectural Solution</span>
-              <p class="arch-value">Gemini dialogue extraction + Google OR-Tools constraint satisfaction solver.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">Scalability</span>
-              <p class="arch-value">Successfully resolved allocations across hundreds of multi-constraint student profiles.</p>
-            </div>
-          </div>
-
-          <!-- Deep-dive disclosure drawer -->
-          <details class="project-details">
-            <summary class="details-toggle">
-              <span class="summary-text">View System Blueprint & Key Milestones</span>
-              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="details-content">
-              <div class="details-grid">
-                <div class="details-box">
-                  <h4 class="details-box-title">Key Engineering Implementations</h4>
-                  <ul>
-                    <li>Designed an engaging conversational interview UX that students actually enjoy completing.</li>
-                    <li>Built an administrative dashboard enabling university wardens to audit AI transcripts and fine-tune constraint weights.</li>
-                    <li>Formulated complex constraints (sleep schedules, study environment preferences, hygiene tolerances) into Google OR-Tools CP-SAT models.</li>
-                  </ul>
-                </div>
-                <div class="details-box">
-                  <h4 class="details-box-title">Technical Architecture</h4>
-                  <ul>
-                    <li><strong>Frontend:</strong> React, Tailwind CSS, real-time interview progress states.</li>
-                    <li><strong>Backend:</strong> Python, FastAPI, PostgreSQL relational database.</li>
-                    <li><strong>Optimization & Models:</strong> Google Gemini API, Google OR-Tools Constraint Programming.</li>
-                  </ul>
+                <!-- Three Cute Pastel Keepsake Notes -->
+                <div class="diary-keepsakes">
+                  <div class="keepsake-note note-sage">
+                    <span class="washi-tape tape-sage" aria-hidden="true"></span>
+                    <span class="keepsake-metric">2+ Years</span>
+                    <span class="keepsake-caption">Consistent daily reflection &amp; ink sketches</span>
+                  </div>
+                  <div class="keepsake-note note-peach">
+                    <span class="washi-tape tape-peach" aria-hidden="true"></span>
+                    <span class="keepsake-metric">Paper First</span>
+                    <span class="keepsake-caption">Every architecture begins as calm handwritten notes</span>
+                  </div>
+                  <div class="keepsake-note note-butter">
+                    <span class="washi-tape tape-butter" aria-hidden="true"></span>
+                    <span class="keepsake-metric">3 Chapters</span>
+                    <span class="keepsake-caption">Healthcare, Roommate Harmony &amp; Sustainability</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </details>
 
-          <div class="project-footer">
-            <div class="tech-tags">
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Google Gemini</span>
-              <span class="tech-tag">Google OR-Tools</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Python</span>
-            </div>
-            <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CoHabit AI on GitHub">
-              <span>View Source</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- PROJECT 3: ReThread – Community Reuse & Sustainability Platform -->
-        <article class="project-card" data-category="sustainability">
-          <div class="project-header">
-            <div class="project-meta">
-              <span class="badge badge-sage">Mobile App & Sustainability</span>
-              <span class="project-date">November 2026</span>
-            </div>
-            <h3 class="project-name">ReThread</h3>
-            <p class="project-subhead">Community Reuse & Sustainability Platform</p>
-          </div>
-
-          <p class="project-narrative">
-            Promoting mindful, sustainable consumption within local neighborhoods. <strong>ReThread</strong> is a Flutter-based community platform enabling people to donate, discover, and give new life to unused items—reducing landfill waste and fostering mutual community aid through circular sharing.
-          </p>
-
-          <div class="project-architecture-preview">
-            <div class="arch-col">
-              <span class="arch-label">Core Mission</span>
-              <p class="arch-value">Diverting usable household items from waste streams through hyper-local peer donation.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">Architectural Solution</span>
-              <p class="arch-value">Cross-platform Flutter app with Riverpod state, GoRouter navigation, and Cloud Firestore.</p>
-            </div>
-            <div class="arch-col">
-              <span class="arch-label">User Workflows</span>
-              <p class="arch-value">Responsive multi-image uploads, category-based discovery, and donation request queues.</p>
-            </div>
-          </div>
-
-          <!-- Deep-dive disclosure drawer -->
-          <details class="project-details">
-            <summary class="details-toggle">
-              <span class="summary-text">View System Blueprint & Key Milestones</span>
-              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="details-content">
-              <div class="details-grid">
-                <div class="details-box">
-                  <h4 class="details-box-title">Key Engineering Implementations</h4>
-                  <ul>
-                    <li>Designed an intuitive item donation flow with camera integration, image upload pipelines, and storage optimization using Firebase Storage.</li>
-                    <li>Built real-time category filtering and reactive donation request workflows utilizing Cloud Firestore live listeners.</li>
-                    <li>Integrated secure user authentication, identity verification, and profile management using Firebase Authentication.</li>
-                  </ul>
+              <!-- Cute Polaroid-Style Fountain Pen & Notebook Doodle Card -->
+              <aside class="diary-polaroid" aria-hidden="true">
+                <span class="washi-tape tape-top-center"></span>
+                <div class="polaroid-art">
+                  <svg viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft pastel circle aura -->
+                    <circle cx="90" cy="78" r="56" fill="#FBF8CC" opacity="0.65"/>
+                    <!-- Cute open little notebook -->
+                    <rect x="34" y="42" width="112" height="78" rx="10" fill="#FFFDF8" stroke="#57524A" stroke-width="1.8"/>
+                    <line x1="90" y1="42" x2="90" y2="120" stroke="#D6CEBF" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- Left page ruled lines -->
+                    <line x1="45" y1="58" x2="80" y2="58" stroke="#C8DEC2" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="45" y1="69" x2="77" y2="69" stroke="#E8E2D7" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="45" y1="80" x2="81" y2="80" stroke="#E8E2D7" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="45" y1="91" x2="72" y2="91" stroke="#E8E2D7" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Tiny heart on left page -->
+                    <path d="M62 104c-2-2.6-6-2.2-6 1 0 2.7 6 6.2 6 6.2s6-3.5 6-6.2c0-3.2-4-3.6-6-1Z" fill="#F6D6C4" stroke="#864632" stroke-width="1.2"/>
+                    <!-- Right page sketch -->
+                    <rect x="99" y="56" width="36" height="22" rx="4" fill="#E8EFE5" stroke="#2E5034" stroke-width="1.2"/>
+                    <line x1="99" y1="88" x2="134" y2="88" stroke="#E8E2D7" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="99" y1="98" x2="126" y2="98" stroke="#E8E2D7" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Cute Fountain Pen resting diagonally -->
+                    <g transform="rotate(-28 128 112)">
+                      <rect x="118" y="64" width="11" height="58" rx="4" fill="#F5EE84" stroke="#474306" stroke-width="1.6"/>
+                      <path d="M118 122l5.5 13 5.5-13Z" fill="#FFFDF8" stroke="#474306" stroke-width="1.5"/>
+                      <circle cx="123.5" cy="127" r="1.2" fill="#474306"/>
+                    </g>
+                    <!-- Sparkle stars -->
+                    <path d="M36 28l1.6 4.4L42 34l-4.4 1.6L36 40l-1.6-4.4L30 34l4.4-1.6Z" fill="#F3DFBD" stroke="#785116" stroke-width="1"/>
+                    <path d="M148 26l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3Z" fill="#C8DEC2" stroke="#2E5034" stroke-width="1"/>
+                  </svg>
                 </div>
-                <div class="details-box">
-                  <h4 class="details-box-title">Technical Architecture</h4>
-                  <ul>
-                    <li><strong>Client & Framework:</strong> Flutter, Dart (high-performance cross-platform rendering).</li>
-                    <li><strong>State & Routing:</strong> Riverpod (declarative reactive state), GoRouter (deep linking and type-safe routing).</li>
-                    <li><strong>Cloud & Services:</strong> Firebase Authentication, Cloud Firestore (NoSQL), Firebase Storage.</li>
-                  </ul>
-                </div>
+                <p class="polaroid-caption">notes, sketches &amp; quiet mornings &hearts;</p>
+              </aside>
+            </div>
+
+            <div class="journal-page-footer page-1-footer">
+              <span class="diary-signature">— Y. Jitesh Reddy</span>
+              <button class="btn-turn-page" id="turnToProjectsBtn" type="button">
+                <span>Turn to Next Page · Projects (3)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               PAGE 2: ALL THREE PROJECTS IN THE JOURNAL
+               ============================================================ -->
+          <div class="journal-page" id="journalPage2" role="tabpanel" aria-labelledby="tabPage2" hidden>
+            <div class="diary-projects-topbar">
+              <div>
+                <span class="diary-date-stamp">Chapter II &bull; Selected Builds</span>
+                <h3 class="diary-projects-heading">Projects From My Notebook</h3>
+              </div>
+
+              <!-- Filter Chips for Peaceful Exploring -->
+              <div class="filter-group" role="tablist" aria-label="Project Categories">
+                <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All (3)</button>
+                <button class="filter-chip" data-filter="care" role="tab" aria-selected="false">Healthcare</button>
+                <button class="filter-chip" data-filter="optimization" role="tab" aria-selected="false">AI &amp; Math</button>
+                <button class="filter-chip" data-filter="sustainability" role="tab" aria-selected="false">Sustainability</button>
               </div>
             </div>
-          </details>
 
-          <div class="project-footer">
-            <div class="tech-tags">
-              <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">Dart</span>
-              <span class="tech-tag">Firebase Auth</span>
-              <span class="tech-tag">Cloud Firestore</span>
-              <span class="tech-tag">Firebase Storage</span>
-              <span class="tech-tag">Riverpod</span>
-              <span class="tech-tag">GoRouter</span>
+            <div class="diary-projects-grid">
+
+              <!-- PROJECT 1: CareBridge AI -->
+              <article class="project-card journal-entry-card" data-category="care">
+                <span class="entry-washi washi-sage" aria-hidden="true"></span>
+                <div class="project-header">
+                  <div class="project-meta">
+                    <span class="badge badge-sage">Entry 01 &bull; Healthcare &amp; Generative AI</span>
+                    <span class="project-date">September 2026</span>
+                  </div>
+                  <h3 class="project-name">CareBridge AI</h3>
+                  <p class="project-subhead">Post-Discharge Oncology Care Coordination Platform</p>
+                </div>
+
+                <p class="project-narrative">
+                  Discharge instructions following oncology treatments are often dense, frightening, and cognitively overwhelming for vulnerable patients and their families. <strong>CareBridge AI</strong> acts as a compassionate translator, structuring chaotic discharge paperwork into actionable, reassuring <em>What, Why, Where, and When</em> daily care guides.
+                </p>
+
+                <div class="project-architecture-preview">
+                  <div class="arch-col">
+                    <span class="arch-label">The Human Problem</span>
+                    <p class="arch-value">Medical jargon and stress lead to missed medication windows and post-chemo complications.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">Architectural Solution</span>
+                    <p class="arch-value">Multilingual LLM pipeline with patient, caregiver, and clinician portals &amp; coordinator closure queue.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">Core Impact</span>
+                    <p class="arch-value">Transforms hospital discharge confusion into a tranquil step-by-step recovery compass.</p>
+                  </div>
+                </div>
+
+                <!-- Deep-dive disclosure drawer -->
+                <details class="project-details">
+                  <summary class="details-toggle">
+                    <span class="summary-text">View System Blueprint &amp; Key Milestones</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </summary>
+                  <div class="details-content">
+                    <div class="details-grid">
+                      <div class="details-box">
+                        <h4 class="details-box-title">Key Engineering Implementations</h4>
+                        <ul>
+                          <li>Constructed unified role-based portals for patients, family caregivers, and clinical coordinators.</li>
+                          <li>Integrated real-time assistance request workflows with automatic escalation for unresolved care tasks.</li>
+                          <li>Designed multilingual parsing engines ensuring accessibility across diverse linguistic backgrounds.</li>
+                        </ul>
+                      </div>
+                      <div class="details-box">
+                        <h4 class="details-box-title">Technical Architecture</h4>
+                        <ul>
+                          <li><strong>Frontend:</strong> React, Tailwind CSS (gentle high-contrast typography, accessible color scales).</li>
+                          <li><strong>Backend:</strong> FastAPI, Python 3.13, PostgreSQL relational schema.</li>
+                          <li><strong>Intelligence:</strong> Generative AI parsing pipelines with verified safety guardrails.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="project-footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Generative AI</span>
+                  </div>
+                  <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CareBridge AI on GitHub">
+                    <span>View Source</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <!-- PROJECT 2: CoHabit AI -->
+              <article class="project-card journal-entry-card" data-category="optimization">
+                <span class="entry-washi washi-peach" aria-hidden="true"></span>
+                <div class="project-header">
+                  <div class="project-meta">
+                    <span class="badge badge-peach">Entry 02 &bull; Combinatorial AI &amp; Optimization</span>
+                    <span class="project-date">July 2026</span>
+                  </div>
+                  <h3 class="project-name">CoHabit AI</h3>
+                  <p class="project-subhead">AI-Driven Roommate Allocation &amp; Compatibility Engine</p>
+                </div>
+
+                <p class="project-narrative">
+                  Living with the wrong roommate creates chronic stress for university students. Traditional forms fail to capture authentic human personality. <strong>CoHabit AI</strong> introduces warm conversational interviews powered by Google Gemini to elicit genuine sleep rhythms, study habits, and personal values, and then applies mathematical constraint programming to discover optimal, harmonious pairs.
+                </p>
+
+                <div class="project-architecture-preview">
+                  <div class="arch-col">
+                    <span class="arch-label">The Human Problem</span>
+                    <p class="arch-value">Arbitrary room assignments cause conflict, alienation, and poor academic wellness.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">Architectural Solution</span>
+                    <p class="arch-value">Gemini dialogue extraction + Google OR-Tools constraint satisfaction solver.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">Scalability</span>
+                    <p class="arch-value">Successfully resolved allocations across hundreds of multi-constraint student profiles.</p>
+                  </div>
+                </div>
+
+                <!-- Deep-dive disclosure drawer -->
+                <details class="project-details">
+                  <summary class="details-toggle">
+                    <span class="summary-text">View System Blueprint &amp; Key Milestones</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </summary>
+                  <div class="details-content">
+                    <div class="details-grid">
+                      <div class="details-box">
+                        <h4 class="details-box-title">Key Engineering Implementations</h4>
+                        <ul>
+                          <li>Designed an engaging conversational interview UX that students actually enjoy completing.</li>
+                          <li>Built an administrative dashboard enabling university wardens to audit AI transcripts and fine-tune constraint weights.</li>
+                          <li>Formulated complex constraints (sleep schedules, study environment preferences, hygiene tolerances) into Google OR-Tools CP-SAT models.</li>
+                        </ul>
+                      </div>
+                      <div class="details-box">
+                        <h4 class="details-box-title">Technical Architecture</h4>
+                        <ul>
+                          <li><strong>Frontend:</strong> React, Tailwind CSS, real-time interview progress states.</li>
+                          <li><strong>Backend:</strong> Python, FastAPI, PostgreSQL relational database.</li>
+                          <li><strong>Optimization &amp; Models:</strong> Google Gemini API, Google OR-Tools Constraint Programming.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="project-footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Google Gemini</span>
+                    <span class="tech-tag">Google OR-Tools</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Python</span>
+                  </div>
+                  <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CoHabit AI on GitHub">
+                    <span>View Source</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <!-- PROJECT 3: ReThread – Community Reuse & Sustainability Platform -->
+              <article class="project-card journal-entry-card" data-category="sustainability">
+                <span class="entry-washi washi-butter" aria-hidden="true"></span>
+                <div class="project-header">
+                  <div class="project-meta">
+                    <span class="badge badge-amber">Entry 03 &bull; Mobile App &amp; Sustainability</span>
+                    <span class="project-date">November 2026</span>
+                  </div>
+                  <h3 class="project-name">ReThread</h3>
+                  <p class="project-subhead">Community Reuse &amp; Sustainability Platform</p>
+                </div>
+
+                <p class="project-narrative">
+                  Promoting mindful, sustainable consumption within local neighborhoods. <strong>ReThread</strong> is a Flutter-based community platform enabling people to donate, discover, and give new life to unused items—reducing landfill waste and fostering mutual community aid through circular sharing.
+                </p>
+
+                <div class="project-architecture-preview">
+                  <div class="arch-col">
+                    <span class="arch-label">Core Mission</span>
+                    <p class="arch-value">Diverting usable household items from waste streams through hyper-local peer donation.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">Architectural Solution</span>
+                    <p class="arch-value">Cross-platform Flutter app with Riverpod state, GoRouter navigation, and Cloud Firestore.</p>
+                  </div>
+                  <div class="arch-col">
+                    <span class="arch-label">User Workflows</span>
+                    <p class="arch-value">Responsive multi-image uploads, category-based discovery, and donation request queues.</p>
+                  </div>
+                </div>
+
+                <!-- Deep-dive disclosure drawer -->
+                <details class="project-details">
+                  <summary class="details-toggle">
+                    <span class="summary-text">View System Blueprint &amp; Key Milestones</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </summary>
+                  <div class="details-content">
+                    <div class="details-grid">
+                      <div class="details-box">
+                        <h4 class="details-box-title">Key Engineering Implementations</h4>
+                        <ul>
+                          <li>Designed an intuitive item donation flow with camera integration, image upload pipelines, and storage optimization using Firebase Storage.</li>
+                          <li>Built real-time category filtering and reactive donation request workflows utilizing Cloud Firestore live listeners.</li>
+                          <li>Integrated secure user authentication, identity verification, and profile management using Firebase Authentication.</li>
+                        </ul>
+                      </div>
+                      <div class="details-box">
+                        <h4 class="details-box-title">Technical Architecture</h4>
+                        <ul>
+                          <li><strong>Client &amp; Framework:</strong> Flutter, Dart (high-performance cross-platform rendering).</li>
+                          <li><strong>State &amp; Routing:</strong> Riverpod (declarative reactive state), GoRouter (deep linking and type-safe routing).</li>
+                          <li><strong>Cloud &amp; Services:</strong> Firebase Authentication, Cloud Firestore (NoSQL), Firebase Storage.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="project-footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Dart</span>
+                    <span class="tech-tag">Firebase Auth</span>
+                    <span class="tech-tag">Cloud Firestore</span>
+                    <span class="tech-tag">Firebase Storage</span>
+                    <span class="tech-tag">Riverpod</span>
+                    <span class="tech-tag">GoRouter</span>
+                  </div>
+                  <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ReThread on GitHub">
+                    <span>View Source</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </article>
+
             </div>
-            <a href="https://github.com/Jiteshreddy123" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ReThread on GitHub">
-              <span>View Source</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
 
+            <div class="journal-page-footer page-2-footer">
+              <button class="btn-turn-page btn-turn-back" id="turnToIntroBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>Back to Page 01 · My Journal Story</span>
+              </button>
+              <span class="diary-page-end-note">3 projects logged &bull; more pages ahead</span>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 

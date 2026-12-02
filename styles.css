@@ -734,8 +734,452 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   09. SELECTED WORKS & PROGRESSIVE DISCLOSURE
+   09. JOURNAL DIARY & SELECTED WORKS
    -------------------------------------------------------------------------- */
+.journal-book {
+  position: relative;
+  display: flex;
+  background-color: #EBE3D1;
+  border: 1px solid #D8CEBA;
+  border-radius: 26px;
+  padding: 10px 12px 12px 0;
+  box-shadow:
+    0 24px 55px rgba(62, 54, 42, 0.08),
+    0 6px 16px rgba(62, 54, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  outline: none;
+}
+
+/* Cute Pastel Silk Ribbon Bookmark */
+.journal-ribbon {
+  position: absolute;
+  top: -8px;
+  right: 46px;
+  width: 24px;
+  height: 54px;
+  background: linear-gradient(180deg, #F4CFC0 0%, #EAB9A7 100%);
+  border: 1px solid rgba(134, 70, 50, 0.22);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 4px 10px rgba(134, 70, 50, 0.14);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Left Bookbinding Spine */
+.journal-spine {
+  width: 38px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 36px 0;
+  background: linear-gradient(90deg, #E2D8C3 0%, #EAE2CF 60%, #DDD2BB 100%);
+  border-radius: 24px 0 0 24px;
+  box-shadow: inset -6px 0 12px rgba(80, 70, 54, 0.06);
+}
+
+.spine-stitch {
+  width: 18px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #FAF7EF;
+  border: 1px solid #C8BEA9;
+  box-shadow: inset 0 1px 2px rgba(71, 67, 6, 0.14);
+}
+
+/* Main Ruled Notebook Paper */
+.journal-paper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background-color: #FFFDF8;
+  background-image:
+    linear-gradient(90deg, transparent 42px, rgba(235, 182, 165, 0.32) 42px, rgba(235, 182, 165, 0.32) 43.5px, transparent 43.5px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(201, 191, 174, 0.16) 31px, rgba(201, 191, 174, 0.16) 32px);
+  border: 1px solid #E2D9C8;
+  border-radius: 16px;
+  padding: 26px 38px 34px 58px;
+  box-shadow:
+    inset 10px 0 20px rgba(145, 130, 106, 0.04),
+    0 2px 10px rgba(35, 33, 30, 0.03);
+  perspective: 1600px;
+}
+
+/* Top Bookmark Tabs Bar */
+.journal-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px dashed #DFD6C5;
+}
+
+.journal-tab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #F6F1E6;
+  border: 1px solid #E2D9C8;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.journal-tab .tab-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.journal-tab:hover {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.journal-tab.active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #FFFDF8;
+  box-shadow: var(--shadow-sm);
+}
+
+.journal-tab.active .tab-num {
+  color: #E8E2D7;
+}
+
+.journal-page-indicator {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  background-color: #F6F1E6;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid #E4DCCB;
+}
+
+/* Page Transition */
+.journal-page {
+  display: none;
+}
+
+.journal-page.active {
+  display: block;
+  animation: pageFlipIn 360ms var(--ease-spring);
+}
+
+@keyframes pageFlipIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px) rotateY(-2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+/* Page 1: Dear Diary Intro */
+.diary-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.diary-date-stamp {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.diary-mood-pill {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 18px;
+  color: var(--sage-text);
+  background-color: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  padding: 2px 14px;
+  border-radius: var(--radius-full);
+}
+
+.diary-intro-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: start;
+  gap: 36px;
+  margin-bottom: 30px;
+}
+
+.diary-salutation {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: #864632;
+  margin-bottom: 10px;
+}
+
+.diary-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.7vw, 33px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.diary-highlight {
+  font-style: italic;
+  background: linear-gradient(180deg, transparent 54%, rgba(245, 238, 132, 0.65) 54%);
+  padding: 0 5px;
+  border-radius: 3px;
+}
+
+.diary-body {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* Cute Pastel Keepsake Notes */
+.diary-keepsakes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.keepsake-note {
+  position: relative;
+  padding: 18px 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(130, 120, 102, 0.22);
+  box-shadow: 0 4px 12px rgba(35, 33, 30, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform var(--transition-fast);
+}
+
+.keepsake-note:hover {
+  transform: translateY(-2px);
+}
+
+.note-sage {
+  background-color: #EDF3EA;
+  transform: rotate(-0.8deg);
+}
+
+.note-peach {
+  background-color: #FDF2EB;
+  transform: rotate(0.8deg);
+}
+
+.note-butter {
+  background-color: #FCF7DC;
+  transform: rotate(-0.5deg);
+}
+
+.washi-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 44px;
+  height: 13px;
+  border-radius: 2px;
+  opacity: 0.88;
+}
+
+.tape-sage { background-color: rgba(200, 222, 194, 0.9); }
+.tape-peach { background-color: rgba(246, 214, 196, 0.92); }
+.tape-butter { background-color: rgba(243, 223, 189, 0.95); }
+.tape-top-center {
+  background-color: rgba(246, 214, 196, 0.85);
+  width: 58px;
+  height: 16px;
+  top: -8px;
+}
+
+.keepsake-metric {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.keepsake-caption {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Cute Polaroid Doodle Card */
+.diary-polaroid {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #E4DCCD;
+  border-radius: 14px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 12px 26px rgba(62, 54, 42, 0.07);
+  transform: rotate(2deg);
+  transition: transform var(--transition-normal);
+}
+
+.diary-polaroid:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.polaroid-art {
+  background-color: #FAF7EF;
+  border: 1px solid #EDE6D8;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.polaroid-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Diary Page Footer & Turn-Page Buttons */
+.journal-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px dashed #DFD6C5;
+}
+
+.diary-signature {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 24px;
+  color: var(--text-secondary);
+}
+
+.btn-turn-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background-color: #F5EE84;
+  border: 1.2px solid #474306;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #474306;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(226, 217, 152, 0.65);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-turn-page:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 6px 6px 0 rgba(226, 217, 152, 0.9);
+  background-color: #F7F19A;
+}
+
+.btn-turn-back {
+  background-color: #F6F1E6;
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-turn-back:hover {
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.diary-page-end-note {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+/* Page 2: Projects Inside the Diary */
+.diary-projects-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.diary-projects-heading {
+  font-family: 'Caveat', var(--font-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.diary-projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.journal-entry-card {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #E4DCCB;
+  border-radius: 18px;
+  padding: 32px 30px 26px;
+  box-shadow: 0 6px 20px rgba(62, 54, 42, 0.04);
+}
+
+.entry-washi {
+  position: absolute;
+  top: -8px;
+  left: 34px;
+  width: 66px;
+  height: 16px;
+  border-radius: 2px;
+  transform: rotate(-1.8deg);
+  opacity: 0.92;
+}
+
+.washi-sage { background-color: rgba(200, 222, 194, 0.9); }
+.washi-peach { background-color: rgba(246, 214, 196, 0.9); }
+.washi-butter { background-color: rgba(245, 238, 132, 0.82); }
+
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -743,12 +1187,12 @@ body {
 }
 
 .filter-chip {
-  background-color: var(--bg-surface);
+  background-color: #F6F1E6;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
-  padding: 7px 16px;
+  padding: 6px 14px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
@@ -757,7 +1201,7 @@ body {
 
 .filter-chip:hover {
   color: var(--text-primary);
-  background-color: var(--bg-subtle);
+  background-color: var(--bg-surface);
 }
 
 .filter-chip.active {
@@ -765,21 +1209,6 @@ body {
   color: var(--bg-surface);
   border-color: var(--text-primary);
   box-shadow: var(--shadow-sm);
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.project-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 34px 32px;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 .project-card:hover {
@@ -1709,6 +2138,47 @@ body {
 
   .section-container {
     padding: 50px 20px;
+  }
+
+  /* Responsive Journal Diary */
+  .journal-book {
+    border-radius: 20px;
+    padding: 8px 8px 10px 0;
+  }
+
+  .journal-spine {
+    width: 22px;
+  }
+
+  .spine-stitch {
+    width: 11px;
+    height: 6px;
+  }
+
+  .journal-paper {
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(201, 191, 174, 0.14) 31px, rgba(201, 191, 174, 0.14) 32px);
+    padding: 22px 20px 26px;
+  }
+
+  .diary-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .diary-polaroid {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .diary-keepsakes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .journal-ribbon {
+    right: 24px;
+    height: 44px;
   }
 }
 

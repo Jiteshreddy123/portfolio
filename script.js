@@ -62,7 +62,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 4. Project Filtering System (Care, Optimization, Data, All)
+  // 3b. Journal Diary Page Turning (Page 1: Journaling Story -> Page 2: 3 Projects)
+  const journalBook = document.getElementById('journalBook');
+  const journalTabs = document.querySelectorAll('.journal-tab');
+  const journalPage1 = document.getElementById('journalPage1');
+  const journalPage2 = document.getElementById('journalPage2');
+  const journalIndicator = document.getElementById('journalPageIndicator');
+  const turnToProjectsBtn = document.getElementById('turnToProjectsBtn');
+  const turnToIntroBtn = document.getElementById('turnToIntroBtn');
+
+  const setJournalPage = (pageNum, shouldScrollTop = false) => {
+    if (!journalPage1 || !journalPage2) return;
+    const isPageOne = String(pageNum) === '1';
+
+    journalPage1.classList.toggle('active', isPageOne);
+    journalPage1.hidden = !isPageOne;
+    journalPage2.classList.toggle('active', !isPageOne);
+    journalPage2.hidden = isPageOne;
+
+    journalTabs.forEach(tab => {
+      const active = tab.getAttribute('data-page') === String(pageNum);
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (journalIndicator) {
+      journalIndicator.textContent = isPageOne ? '01 / 02' : '02 / 02';
+    }
+
+    if (shouldScrollTop && journalBook) {
+      const headerOffset = 128;
+      const top = journalBook.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
+  journalTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      setJournalPage(tab.getAttribute('data-page'), false);
+    });
+  });
+
+  if (turnToProjectsBtn) {
+    turnToProjectsBtn.addEventListener('click', () => setJournalPage('2', true));
+  }
+
+  if (turnToIntroBtn) {
+    turnToIntroBtn.addEventListener('click', () => setJournalPage('1', true));
+  }
+
+  if (journalBook) {
+    journalBook.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        setJournalPage('2', false);
+      } else if (e.key === 'ArrowLeft') {
+        setJournalPage('1', false);
+      }
+    });
+  }
+
+  // 4. Project Filtering System (Care, Optimization, Sustainability, All)
   const filterChips = document.querySelectorAll('.filter-chip');
   const projectCards = document.querySelectorAll('.project-card');
 
